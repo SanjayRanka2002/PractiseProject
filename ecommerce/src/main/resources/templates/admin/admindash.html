@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+.navbar{
+height:70px;
+background:#1f2937;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 30px;
+}
+
+.logo{
+font-size:25px;
+font-weight:bold;
+}
+
+.admin{
+font-size:18px;
+}
+
+.container{
+display:flex;
+}
+
+.sidebar{
+width:250px;
+background:#111827;
+height:calc(100vh - 70px);
+padding-top:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:18px 25px;
+transition:.3s;
+font-size:17px;
+}
+
+.sidebar a:hover{
+background:#2563eb;
+padding-left:35px;
+}
+
+.sidebar i{
+margin-right:10px;
+}
+
+.main{
+flex:1;
+padding:30px;
+}
+
+.heading{
+font-size:28px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card i{
+font-size:35px;
+color:#2563eb;
+margin-bottom:15px;
+}
+
+.card h2{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.card p{
+color:gray;
+}
+
+.submenu{
+display:none;
+background:#1f2937;
+}
+
+.submenu a{
+padding-left:50px;
+font-size:15px;
+background:#1f2937;
+}
+
+.submenu a:hover{
+background:#2563eb;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+🛒 Admin Panel
+</div>
+
+
+<div class="admin">
+Welcome,
+<span th:text="${session.loggedInUser.name}"></span>
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<a th:href="@{/admindash}">
+<i class="fa-solid fa-house"></i> Dashboard
+</a>
+
+<!-- Category Menu -->
+<a href="javascript:void(0)" onclick="toggleCategory()">
+    <i class="fa-solid fa-list"></i> Categories
+    <i class="fa-solid fa-chevron-down" style="float:right;"></i>
+</a>
+
+<div id="categoryMenu" class="submenu">
+    <a th:href="@{/addcategory}">
+        <i class="fa-solid fa-plus"></i> Add Category
+    </a>
+
+    <a th:href="@{/managecategory}">
+        <i class="fa-solid fa-table"></i> Manage Category
+    </a>
+</div>
+
+
+<a th:href="@{/addproduct}">
+<i class="fa-solid fa-plus"></i> Add Product
+</a>
+
+<a th:href="@{/viewproducts}">
+<i class="fa-solid fa-box"></i> View Products
+</a>
+
+<a th:href="@{/orders}">
+<i class="fa-solid fa-cart-shopping"></i> Orders
+</a>
+
+<a th:href="@{/users}">
+<i class="fa-solid fa-users"></i> Users
+</a>
+
+<a th:href="@{/reports}">
+<i class="fa-solid fa-chart-line"></i> Reports
+</a>
+
+<a th:href="@{/logout}">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="heading">
+Dashboard
+</div>
+
+<div class="cards">
+
+<div class="card">
+<i class="fa-solid fa-box"></i>
+<h2>120</h2>
+<p>Total Products</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-list"></i>
+<h2>10</h2>
+<p>Total Categories</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-cart-shopping"></i>
+<h2>35</h2>
+<p>Total Orders</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-users"></i>
+<h2>50</h2>
+<p>Total Users</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+<script>
+
+function toggleCategory(){
+
+var menu=document.getElementById("categoryMenu");
+
+if(menu.style.display=="block"){
+menu.style.display="none";
+}
+else{
+menu.style.display="block";
+}
+
+}
+
+</script>
+</html>

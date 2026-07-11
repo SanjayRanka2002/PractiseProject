@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div class="sidebar" th:fragment="user">
+
+<a th:href="@{/userdash}">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+
+<a th:href="@{/profile}">
+<i class="fa-solid fa-user"></i>
+My Profile
+</a>
+
+<a th:href="@{/cart}">
+<i class="fa-solid fa-cart-shopping"></i>
+My Cart
+</a>
+
+
+<a th:href="@{/wishlist}">
+<i class="fa-solid fa-heart"></i>
+Wishlist
+</a>
+
+<a th:href="@{/orders}">
+<i class="fa-solid fa-box"></i>
+My Orders
+</a>
+
+<a th:href="@{/address}">
+<i class="fa-solid fa-location-dot"></i>
+Address
+</a>
+
+<a th:href="@{/password}">
+<i class="fa-solid fa-lock"></i>
+Change Password
+</a>
+
+<a th:href="@{/logout}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div class="sidebar" th:fragment="admin">
+
+    <a th:href="@{/admindash}">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="javascript:void(0)" onclick="toggleCategory()">
+        <i class="fa-solid fa-list"></i> Categories
+        <i class="fa-solid fa-chevron-down" style="float:right;"></i>
+    </a>
+
+    <div id="categoryMenu" class="submenu">
+        <a th:href="@{/addcategory}">
+            <i class="fa-solid fa-plus"></i> Add Category
+        </a>
+
+        <a th:href="@{/managecategory}">
+            <i class="fa-solid fa-table"></i> Manage Category
+        </a>
+    </div>
+
+    <a th:href="@{/addproduct}">
+        <i class="fa-solid fa-plus"></i> Add Product
+    </a>
+
+    <a th:href="@{/viewproducts}">
+        <i class="fa-solid fa-box"></i> View Products
+    </a>
+
+    <a th:href="@{/orders}">
+        <i class="fa-solid fa-cart-shopping"></i> Orders
+    </a>
+
+    <a th:href="@{/users}">
+        <i class="fa-solid fa-users"></i> Users
+    </a>
+
+    <a th:href="@{/reports}">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a th:href="@{/logout}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</div>
+
+</body>
+</html>

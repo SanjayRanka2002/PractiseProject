@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<title>User Dashboard</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f5f7fa;
+}
+
+/* Navbar */
+
+.navbar{
+
+height:70px;
+background:#0d6efd;
+color:white;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 40px;
+}
+
+.logo{
+
+font-size:25px;
+font-weight:bold;
+}
+
+.user{
+
+font-size:18px;
+}
+
+/* Layout */
+
+.container{
+
+display:flex;
+}
+
+/* Sidebar */
+
+.sidebar{
+
+width:260px;
+background:#212529;
+height:calc(100vh - 70px);
+
+padding-top:20px;
+
+}
+
+.sidebar a{
+
+display:block;
+color:white;
+padding:18px 25px;
+text-decoration:none;
+font-size:17px;
+
+transition:.3s;
+}
+
+.sidebar a:hover{
+
+background:#0d6efd;
+padding-left:35px;
+
+}
+
+.sidebar i{
+
+margin-right:10px;
+}
+
+/* Main */
+
+.main{
+
+flex:1;
+padding:30px;
+}
+
+/* Cards */
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.card{
+
+background:white;
+padding:25px;
+border-radius:15px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+transition:.4s;
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card i{
+
+font-size:35px;
+color:#0d6efd;
+margin-bottom:15px;
+}
+
+.card h2{
+
+font-size:35px;
+}
+
+.card p{
+
+color:gray;
+}
+
+.welcome{
+
+font-size:28px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+ShopEase
+</div>
+
+<div class="user">
+
+<i class="fa-solid fa-user"></i>
+
+Welcome,
+<span th:text="${session.loggedInUser.name}"></span>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<a th:href="@{/userdash}">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+
+<a th:href="@{/profile}">
+<i class="fa-solid fa-user"></i>
+My Profile
+</a>
+
+<a th:href="@{/cart}">
+<i class="fa-solid fa-cart-shopping"></i>
+My Cart
+</a>
+
+<a th:href="@{/wishlist}">
+<i class="fa-solid fa-heart"></i>
+Wishlist
+</a>
+
+<a th:href="@{/orders}">
+<i class="fa-solid fa-box"></i>
+My Orders
+</a>
+
+<a th:href="@{/address}">
+<i class="fa-solid fa-location-dot"></i>
+Address
+</a>
+
+<a th:href="@{/password}">
+<i class="fa-solid fa-lock"></i>
+Change Password
+</a>
+
+<a th:href="@{/logout}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="welcome">
+Welcome Back 👋
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<h2>5</h2>
+
+<p>Cart Items</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-heart"></i>
+
+<h2>10</h2>
+
+<p>Wishlist</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-box"></i>
+
+<h2>15</h2>
+
+<p>Orders</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-user"></i>
+
+<h2>1</h2>
+
+<p>Profile</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

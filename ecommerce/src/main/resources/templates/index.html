@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Home</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Welcome To ShopKart</h1>
+
+        <p>Best Online Shopping Website</p>
+
+        <a href="shop.html" class="btn">Shop Now</a>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+<div class="card">
+
+<h2>Fast Delivery</h2>
+
+<p>Delivery within 24 Hours</p>
+
+</div>
+
+<div class="card">
+
+<h2>Premium Quality</h2>
+
+<p>Trusted Products</p>
+
+</div>
+
+<div class="card">
+
+<h2>24x7 Support</h2>
+
+<p>Customer Care Available</p>
+
+</div>
+
+</section>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+
+</html>
